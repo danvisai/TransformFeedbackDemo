@@ -1,0 +1,18 @@
+#version 440
+
+layout(location = 1) uniform float time;
+
+out vec4 fragcolor; //the output color for this fragment    
+
+uniform vec4 particle_color_rgb = vec4(0.75, 0.2, 0.1, 0.1);
+
+void main(void)
+{
+	
+	vec2 coord = gl_PointCoord;
+	if (coord.x - coord.y <0.5) {
+		discard;
+	}
+   fragcolor = ( 2+sin(time)) * particle_color_rgb;
+}
+
